@@ -16,3 +16,8 @@ If using Windows:
 - Add the 'bin' folder to the environment variable's Path for ease of use (e.g. bc using Visual Studio)
 
 Then compile the CMakeList file, make sure you have CMake 4.3 or higher
+
+
+
+[![Build Status](https://github.com/BudgetArms/BudgetReflectionGame/actions/workflows/cmake.yml/badge.svg)](https://github.com/BudgetArms/cmake/actions)
+[![Build Status](https://github.com/BudgetArms/BudgetReflectionGame/actions/workflows/emscripten.yml/badge.svg)](https://github.com/BudgetArms/emscripten/actions)
