@@ -10,6 +10,7 @@
 #include <filesystem>
 #include <memory>
 #include <print>
+#include <meta>
 
 
 // External libraries includes
@@ -36,12 +37,8 @@
 #include "Core/Logger.hpp"
 #include "Core/Renderer.hpp"
 #include "Core/Scene.hpp"
-#include "Core/ServiceLocator.hpp"
 #include "Managers/ResourceManager.hpp"
 #include "Managers/SceneManager.hpp"
-#include "Sounds/LoggingSoundSystem.hpp"
-#include "Sounds/SoLoudSoundSystem.hpp"
-#include "Wrappers/Keyboard.hpp"
 #include "Wrappers/Texture2D.hpp"
 
 
@@ -116,6 +113,12 @@ int main(int, char*[])
 
     bae::Logger::DebugPrintAllColors();
     bae::Logger::DebugPrintAllVerbosity();
+
+    int interger                                 = 10;
+    constexpr std::meta::info intergerReflection = ^^interger;
+    std::println("Reflection: Name \"{}\", Value \"{}\"", std::meta::display_string_of(intergerReflection),
+                 [:intergerReflection:]);
+
 
     bae::BudgetEngine engine(window);
     engine.Run(Start);
