@@ -1,8 +1,9 @@
-﻿cmake_minimum_required(VERSION 4.0.0)
+﻿cmake_minimum_required(VERSION 4.3)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 message("\n")
 message("${PROJECT_NAME} CMake")
@@ -21,6 +22,9 @@ else()
 
 endif()
 
+if(NOT MSVC)
+    add_compile_options(-freflection)
+endif()
 
 add_executable(${PROJECT_NAME} ${TARGET_PARAM}
     "Main.cpp"
@@ -34,6 +38,9 @@ else()
     target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wpedantic -Werror)
 endif()
 
+if(NOT MSVC)
+    target_link_libraries(${PROJECT_NAME} PRIVATE stdc++exp)
+endif()
 
 if(EMSCRIPTEN)
     target_link_options(${PROJECT_NAME} PRIVATE
