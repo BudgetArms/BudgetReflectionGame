@@ -63,11 +63,6 @@ namespace fs = std::filesystem;
 
 static void Start();
 
-static void LoadSounds();
-
-static void CreateAllScenes();
-static void LoadManagers();
-
 [[maybe_unused]] static void LoadFpsCounterScene();
 [[maybe_unused]] static void LoadGameNameScene();
 
