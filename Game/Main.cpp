@@ -37,6 +37,7 @@
 #include "Core/Logger.hpp"
 #include "Core/Renderer.hpp"
 #include "Core/Scene.hpp"
+#include "Reflection/ClassDefaults.hpp"
 #include "Managers/ResourceManager.hpp"
 #include "Managers/SceneManager.hpp"
 #include "Wrappers/Texture2D.hpp"
@@ -62,7 +63,16 @@ static void Start();
 
 [[maybe_unused]] static void LoadFpsCounterScene();
 [[maybe_unused]] static void LoadGameNameScene();
+[[maybe_unused]] static void Start();
 
+class TestingClass
+{
+public:
+    float m_PublicFloat{};
+
+private:
+    float m_PrivateFloat{};
+};
 
 int main(int, char*[])
 {
@@ -116,8 +126,49 @@ int main(int, char*[])
 
     int interger                                 = 10;
     constexpr std::meta::info intergerReflection = ^^interger;
-    std::println("Reflection: Name \"{}\", Value \"{}\"", std::meta::display_string_of(intergerReflection),
+    std::println(R"(Testing Reflection: Name "{}", Value "{}")", std::meta::display_string_of(intergerReflection),
                  [:intergerReflection:]);
+
+    class TestingClass
+    {
+    public:
+        int publicInt{ 5 };
+
+        int GetPrivateInt() const { return privateInt; };
+        void SetPrivateInt(int integer) { privateInt = integer; };
+
+    private:
+        int privateInt{ 10 };
+    };
+
+
+    TestingClass testingClass{};
+    testingClass.publicInt = 20;
+
+    auto defaultTestingClass = bae::Reflection::ClassDefaults<TestingClass>();
+
+    std::println("Before {} {} Default Change: {}", std::meta::identifier_of(^^defaultTestingClass),
+                 std::meta::identifier_of(^^TestingClass::publicInt), defaultTestingClass.Defaults.publicInt);
+    bae::Reflection::ClassDefaults<TestingClass>::Defaults.publicInt = 650.0f;
+    std::println("After {} {} Default Change: {}", std::meta::identifier_of(^^defaultTestingClass),
+                 std::meta::identifier_of(^^TestingClass::publicInt), defaultTestingClass.Defaults.publicInt);
+    std::println();
+
+    std::println("Before {} {} reset: {}", std::meta::identifier_of(^^testingClass),
+                 std::meta::identifier_of(^^TestingClass::publicInt), testingClass.publicInt);
+    testingClass.publicInt = defaultTestingClass.Defaults.publicInt;
+    std::println("After {} {} reset: {}", std::meta::identifier_of(^^testingClass),
+                 std::meta::identifier_of(^^TestingClass::publicInt), testingClass.publicInt);
+
+
+    TestingClass testingClassPrivate{};
+    testingClassPrivate.SetPrivateInt(3);
+
+    std::println("Before {} {} reset: {}", std::meta::identifier_of(^^testingClassPrivate),
+                 "privateInt", testingClassPrivate.GetPrivateInt());
+    testingClassPrivate.SetPrivateInt(defaultTestingClass.Defaults.privateInt);
+    std::println("After {} {} reset: {}", std::meta::identifier_of(^^testingClassPrivate),
+                 "privateInt", testingClassPrivate.GetPrivateInt());
 
 
     bae::BudgetEngine engine(window);
