@@ -64,5 +64,5 @@ if(STEAMWORKS_ENABLED)
     endif()
 endif()
 
-add_subdirectory(BudgetReflectionEngine)
+add_subdirectory(BudgetArmsEngine)
 add_subdirectory(Game)
