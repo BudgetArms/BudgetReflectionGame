@@ -23,7 +23,7 @@ else()
 endif()
 
 if(NOT MSVC)
-    add_compile_options(-freflection)
+    add_compile_options(-std=c++26 -freflection)
 endif()
 
 add_executable(${PROJECT_NAME} ${TARGET_PARAM}
