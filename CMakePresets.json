@@ -20,7 +20,7 @@
         },
         {
             "name": "x64-msvc-debug",
-            "displayName": "x64 mvsc Debug",
+            "displayName": "x64 msvc Debug",
             "description": "Target Windows (64-bit) with the Visual Studio development environment. (Debug)",
             "inherits": "windows-base",
             "condition": {
@@ -40,7 +40,7 @@
             "name": "x64-msvc-release",
             "displayName": "x64 msvc Release",
             "description": "Target Windows (64-bit) with the Visual Studio development environment. (RelWithDebInfo)",
-            "inherits": "x64-debug",
+            "inherits": "x64-msvc-debug",
             "condition": {
                 "type": "equals",
                 "lhs": "${hostSystemName}",
