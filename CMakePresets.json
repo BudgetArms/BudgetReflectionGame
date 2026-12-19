@@ -2,7 +2,7 @@
     "version": 3,
     "configurePresets": [
         {
-            "name": "windows-base",
+            "name": "windows-msvc",
             "description": "Target Windows with the Visual Studio development environment.",
             "hidden": true,
             "generator": "Ninja",
@@ -20,9 +20,9 @@
         },
         {
             "name": "x64-msvc-debug",
-            "displayName": "x64 msvc Debug",
+            "displayName": "x64 MSVC Debug",
             "description": "Target Windows (64-bit) with the Visual Studio development environment. (Debug)",
-            "inherits": "windows-base",
+            "inherits": "windows-msvc",
             "condition": {
                 "type": "equals",
                 "lhs": "${hostSystemName}",
@@ -38,7 +38,7 @@
         },
         {
             "name": "x64-msvc-release",
-            "displayName": "x64 msvc Release",
+            "displayName": "x64 MSVC Release",
             "description": "Target Windows (64-bit) with the Visual Studio development environment. (RelWithDebInfo)",
             "inherits": "x64-msvc-debug",
             "condition": {
@@ -52,7 +52,7 @@
         },
         {
             "name": "clang-debug",
-            "displayName": "clang Debug",
+            "displayName": "Clang Debug",
             "description": "Using compilers: C = /usr/bin/clang, CXX = /usr/bin/clang++",
             "binaryDir": "${sourceDir}/out/build/${presetName}",
             "condition": {
@@ -69,7 +69,7 @@
         },
         {
             "name": "clang-release",
-            "displayName": "clang Release",
+            "displayName": "Clang Release",
             "description": "Using compilers: C = /usr/bin/clang, CXX = /usr/bin/clang++",
             "binaryDir": "${sourceDir}/out/build/${presetName}",
             "condition": {
@@ -81,6 +81,41 @@
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
                 "CMAKE_C_COMPILER": "/usr/bin/clang",
                 "CMAKE_CXX_COMPILER": "/usr/bin/clang++",
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "windows-gcc",
+            "description": "Target Windows using GCC (MinGW-w64).",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/out/build/${presetName}",
+            "installDir": "${sourceDir}/out/install/${presetName}",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "gcc.exe",
+                "CMAKE_CXX_COMPILER": "g++.exe"
+            },
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            }
+        },
+        {
+            "name": "x64-gcc-debug",
+            "displayName": "x64 GCC Debug",
+            "description": "Target Windows (64-bit) using GCC (MinGW-w64). (Debug)",
+            "inherits": "windows-gcc",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "x64-gcc-release",
+            "displayName": "x64 GCC Release",
+            "description": "Target Windows (64-bit) using GCC (MinGW-w64). (Release)",
+            "inherits": "x64-gcc-debug",
+            "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
             }
         }
