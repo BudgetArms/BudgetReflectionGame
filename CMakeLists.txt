@@ -13,6 +13,10 @@ set(RESOURCE_FOLDER_NAME "Resources")
 message("\nRoot CMakeList")
 
 
+if(MSVC)
+    message(FATAL_ERROR "MSVC doesn't support C++26 (and C++26 reflection) yet")
+endif()
+
 # Steamworks
 set(STEAMWORKS_ROOT "${CMAKE_SOURCE_DIR}/3rdParty/steamworks")
 set(STEAMWORKS_ENABLED ON)
