@@ -41,16 +41,24 @@ jobs:
       - name: Verify Emscripten
         run: |
           emcc --version
+          em++ --version
           cmake --version
+          
+      - name: Verify Ninja
+        run: ninja --version
 
-      - name: Configure (CMake)
+      - name: Create Emscripten Build Folder
         run: |
           mkdir -p build-web
           cd build-web
-          emcmake cmake \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DSDL_TEST=OFF \
-            ..
+
+      - name: Configure (CMake)
+        run: >
+          emcmake cmake
+          -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DSDL_TEST=OFF
+          ..
 
       - name: Build
         run: |
