@@ -22,9 +22,6 @@ jobs:
         with:
           submodules: 'true'
 
-      - name: Install MinGW
-        uses: egor-tensin/setup-mingw@v2
-
       - name: Get CMake And Ninja
         uses: lukka/get-cmake@latest
 
