@@ -22,12 +22,16 @@ jobs:
         with:
           submodules: 'true'
 
+      - name: Install MinGW
+        uses: egor-tensin/setup-mingw@v2
+
       - name: Get CMake And Ninja
         uses: lukka/get-cmake@latest
 
-      - name: Configure CMake (GCC)
+      - name: Configure CMake (Ninja + GCC)
         run: >
           cmake -B ${{github.workspace}}/build 
+          -G Ninja
           -DCMAKE_BUILD_TYPE=${{matrix.BUILD_TYPE}}
           -DCMAKE_C_COMPILER=gcc
           -DCMAKE_CXX_COMPILER=g++
