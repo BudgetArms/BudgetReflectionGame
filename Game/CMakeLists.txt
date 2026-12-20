@@ -27,7 +27,8 @@ if(NOT MSVC)
 endif()
 
 add_executable(${PROJECT_NAME} ${TARGET_PARAM}
-    "Main.cpp"
+    #    "Main.cpp"
+    "TestReflection.cpp"
 )
 
 
