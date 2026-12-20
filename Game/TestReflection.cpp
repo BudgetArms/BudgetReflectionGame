@@ -8,15 +8,18 @@
 class TestingClass
 {
 public:
-    int publicInt{ 5 };
-    [[=bae::Reflection::Category{ "cool" }]] float publicFloat{ 5 };
-    [[=1]] [[=12]] std::string_view publicString{ "Reflection World!" };
+    int publicNoAnnotation{ 5 };
+    [[=bae::Reflection::Category{ "cool" }]] float publicCategory{ 5 };
+    [[=1]] [[=12]] std::string_view publicNoCategory{ "Reflection World!" };
 
     // Throws if two Categories when ParseCategory is called on it
     [[=bae::Reflection::Category("Hello")]] [[=bae::Reflection::Category("World")]]
-    std::string_view publicStringDouble{ "Reflection World Double!" };
-
-    [[=bae::Reflection::Category("shit-?\\-")]] std::string_view publicSpecialSymbols{ "Special Symbols" };
+    std::string_view publicDoubleCategory{ "Reflection World Double!" };
+    [[=bae::Reflection::Category("shit-?\\-")]] std::string_view publicSpecialSymbolsInvalid{ "SpecialInvalidSymbol" };
+    [[=bae::Reflection::Category("shit-_-")]] std::string_view publicSpecialSymbols{ "SpecialValid" };
+    [[=bae::Reflection::Category("e-_-")]] std::string_view publicOnlySpecialSymbols{ "SpecialInvalid" };
+    [[=bae::Reflection::Category("Player||Health")]] std::string publicThisShouldBeInvalid{ "ShouldBeInvalid" };
+    [[=bae::Reflection::Category("")]] std::string publicEmptyCategory{ "EmptyCategory" };
 
     int GetPrivateInt() const { return privateInt; };
     void SetPrivateInt(int integer) { privateInt = integer; };
@@ -25,11 +28,11 @@ private:
     int privateInt{ 10 };
 };
 
-constexpr void CategoryTest();
+constexpr void CategoryParsingExample();
 
 int main(int, char*[])
 {
-    CategoryTest();
+    CategoryParsingExample();
 
     std::cin.get();
     return 0;
@@ -43,13 +46,16 @@ constexpr auto PrintCategoryData()
     std::println("{} Category: {}", std::meta::identifier_of(VariableInfo), category);
 };
 
-constexpr void CategoryTest()
+constexpr void CategoryParsingExample()
 {
     std::println();
 
-    PrintCategoryData<^^TestingClass::publicFloat>();
-    PrintCategoryData<^^TestingClass::publicInt>();
-    PrintCategoryData<^^TestingClass::publicString>();
-    // PrintCategoryData<^^TestingClass::publicStringDouble>();
-    PrintCategoryData<^^TestingClass::publicSpecialSymbols>();
+    // PrintCategoryData<^^TestingClass::publicNoAnnotation>();
+    // PrintCategoryData<^^TestingClass::publicCategory>();
+    // PrintCategoryData<^^TestingClass::publicNoCategory>();
+    // PrintCategoryData<^^TestingClass::publicNoCategory>();
+    // PrintCategoryData<^^TestingClass::publicDoubleCategory>();
+    // PrintCategoryData<^^TestingClass::publicSpecialSymbols>();
+    // PrintCategoryData<^^TestingClass::publicOnlySpecialSymbols>();
+    // PrintCategoryData<^^TestingClass::publicThisShouldBeInvalid>();
 }
