@@ -73,11 +73,10 @@ public:
 private:
     float m_PrivateFloat{};
 };
+const std::string g_GameName = "Reflection Property Examples";
 
 int main(int, char*[])
 {
-    const std::string gameName = "Bomberman";
-
     // to fix const std::chrono::zoned_time* (fake) leaks
     #if _DEBUG && __has_include(<vld.h>)
     VLDDisable();
@@ -85,7 +84,7 @@ int main(int, char*[])
     VLDEnable();
     #endif
 
-    bae::Logger::Initialize(gameName, bae::LogVerbosity::All);
+    bae::Logger::Initialize(g_GameName, bae::LogVerbosity::Normal);
 
     #if _DEBUG && __has_include(<vld.h>)
     bae::Logger::LogSuccess("VLD is enabled");
@@ -93,8 +92,10 @@ int main(int, char*[])
     bae::Logger::LogNormal("VLD is disabled");
     #endif
 
+    std::println();
 
-    bae::Utils::Window window{ gameName, "./Resources/", 992, 450, false };
+
+    bae::Utils::Window window{ g_GameName, "./Resources/", 992, 450, false };
 
     bae::GameObject::m_bDebugCreation    = false;
     bae::GameObject::m_bDebugDestruction = false;
@@ -214,7 +215,7 @@ void LoadGameNameScene()
     auto font           = bae::ResourceManager::GetInstance().LoadFont("Fonts/Lingua.otf", 48);
 
     auto gameName = std::make_unique<bae::GameObject>("Game Name");
-    gameName->AddComponent<bae::TextComponent>(*gameName, "Reflection Game", font, bae::Color::Green);
+    gameName->AddComponent<bae::TextComponent>(*gameName, g_GameName, font, bae::Color::Green);
 
     gameNameScene.Add(std::move(gameName));
 }
