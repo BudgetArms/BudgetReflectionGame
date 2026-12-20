@@ -9,17 +9,17 @@ class TestingClass
 {
 public:
     int publicNoAnnotation{ 5 };
-    [[=bae::Reflection::Category{ "cool" }]] float publicCategory{ 5 };
+    [[=bae::Reflection::Category{ "WorkingCategory" }]] float publicCategory{ 5 };
     [[=1]] [[=12]] std::string_view publicNoCategory{ "Reflection World!" };
 
     // Throws if two Categories when ParseCategory is called on it
     [[=bae::Reflection::Category("Hello")]] [[=bae::Reflection::Category("World")]]
     std::string_view publicDoubleCategory{ "Reflection World Double!" };
-    [[=bae::Reflection::Category("shit-?\\-")]] std::string_view publicSpecialSymbolsInvalid{ "SpecialInvalidSymbol" };
-    [[=bae::Reflection::Category("shit-_-")]] std::string_view publicSpecialSymbols{ "SpecialValid" };
-    [[=bae::Reflection::Category("e-_-")]] std::string_view publicOnlySpecialSymbols{ "SpecialInvalid" };
+    // [[=bae::Reflection::Category("shit-?\\-")]] std::string_view publicSpecialSymbolsInvalid{ "SpecialInvalidSymbol" };
+    [[=bae::Reflection::Category("Special Characters -_-")]] std::string_view publicSpecialSymbols{ "SpecialValid" };
+    // [[=bae::Reflection::Category("-_-")]] std::string_view publicOnlySpecialSymbols{ "SpecialInvalid" };
     [[=bae::Reflection::Category("Player||Health")]] std::string publicThisShouldBeInvalid{ "ShouldBeInvalid" };
-    [[=bae::Reflection::Category("")]] std::string publicEmptyCategory{ "EmptyCategory" };
+    // [[=bae::Reflection::Category("")]] std::string publicEmptyCategory{ "EmptyCategory" };
 
     int GetPrivateInt() const { return privateInt; };
     void SetPrivateInt(int integer) { privateInt = integer; };
@@ -50,12 +50,13 @@ constexpr void CategoryParsingExample()
 {
     std::println();
 
-    // PrintCategoryData<^^TestingClass::publicNoAnnotation>();
-    // PrintCategoryData<^^TestingClass::publicCategory>();
-    // PrintCategoryData<^^TestingClass::publicNoCategory>();
-    // PrintCategoryData<^^TestingClass::publicNoCategory>();
-    // PrintCategoryData<^^TestingClass::publicDoubleCategory>();
-    // PrintCategoryData<^^TestingClass::publicSpecialSymbols>();
-    // PrintCategoryData<^^TestingClass::publicOnlySpecialSymbols>();
-    // PrintCategoryData<^^TestingClass::publicThisShouldBeInvalid>();
+    PrintCategoryData<^^TestingClass::publicNoAnnotation>();
+    PrintCategoryData<^^TestingClass::publicCategory>();
+    PrintCategoryData<^^TestingClass::publicNoCategory>();
+    PrintCategoryData<^^TestingClass::publicNoCategory>();
+    // PrintCategoryData<^^TestingClass::publicDoubleCategory>(); // commented bc 2 category, but only fails when parsing
+    PrintCategoryData<^^TestingClass::publicSpecialSymbols>();
+    // PrintCategoryData<^^TestingClass::publicOnlySpecialSymbols>(); // variable commented bc category invalid
+    PrintCategoryData<^^TestingClass::publicThisShouldBeInvalid>();
+    // PrintCategoryData<^^TestingClass::publicEmptyCategory>();  // variable commented bc category invalid
 }
