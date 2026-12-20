@@ -1,4 +1,5 @@
 ﻿// VLD include
+#include "Reflection/Category.hpp"
 #if _DEBUG && __has_include(<vld.h>)
 #include <vld.h>
 #endif
@@ -65,14 +66,7 @@ static void Start();
 [[maybe_unused]] static void LoadGameNameScene();
 [[maybe_unused]] static void Start();
 
-class TestingClass
-{
-public:
-    float m_PublicFloat{};
 
-private:
-    float m_PrivateFloat{};
-};
 const std::string g_GameName = "Reflection Property Examples";
 
 int main(int, char*[])
@@ -122,18 +116,19 @@ int main(int, char*[])
 
     #endif
 
-    bae::Logger::DebugPrintAllColors();
-    bae::Logger::DebugPrintAllVerbosity();
-
-    int interger                                 = 10;
-    constexpr std::meta::info intergerReflection = ^^interger;
-    std::println(R"(Testing Reflection: Name "{}", Value "{}")", std::meta::display_string_of(intergerReflection),
-                 [:intergerReflection:]);
 
     class TestingClass
     {
     public:
         int publicInt{ 5 };
+        [[=bae::Reflection::Category{ "cool" }]] float publicFloat{ 5 };
+        [[=1]] [[=12]] std::string_view publicString{ "Reflection World!" };
+
+        // [[=bae::Reflection::Category("Hello")]] [[=bae::Reflection::Category("World")]]
+        [[=bae::Reflection::Category("Hello")]]
+        std::string_view publicStringDouble{ "Reflection World Double!" };
+
+        [[=bae::Reflection::Category("shit-?\\-")]] std::string_view publicSpecialSymbols{ "Special Symbols" };
 
         int GetPrivateInt() const { return privateInt; };
         void SetPrivateInt(int integer) { privateInt = integer; };
@@ -142,34 +137,33 @@ int main(int, char*[])
         int privateInt{ 10 };
     };
 
-
-    TestingClass testingClass{};
-    testingClass.publicInt = 20;
-
-    auto defaultTestingClass = bae::Reflection::ClassDefaults<TestingClass>();
-
-    std::println("Before {} {} Default Change: {}", std::meta::identifier_of(^^defaultTestingClass),
-                 std::meta::identifier_of(^^TestingClass::publicInt), defaultTestingClass.Defaults.publicInt);
-    bae::Reflection::ClassDefaults<TestingClass>::Defaults.publicInt = 650.0f;
-    std::println("After {} {} Default Change: {}", std::meta::identifier_of(^^defaultTestingClass),
-                 std::meta::identifier_of(^^TestingClass::publicInt), defaultTestingClass.Defaults.publicInt);
     std::println();
 
-    std::println("Before {} {} reset: {}", std::meta::identifier_of(^^testingClass),
-                 std::meta::identifier_of(^^TestingClass::publicInt), testingClass.publicInt);
-    testingClass.publicInt = defaultTestingClass.Defaults.publicInt;
-    std::println("After {} {} reset: {}", std::meta::identifier_of(^^testingClass),
-                 std::meta::identifier_of(^^TestingClass::publicInt), testingClass.publicInt);
+    // constexpr auto PrintCategoryData = [&](std::meta::info variableInfo)
+    // {
+    //     constexpr std::string_view categoryFloat = bae::Reflection::ParseCategory<variableInfo>();
+    //     // Substitution failed with Reflection = <empty>
+    //     std::println("{} Category: {}", std::meta::identifier_of(variableInfo), categoryFloat);
+    // };
 
 
-    TestingClass testingClassPrivate{};
-    testingClassPrivate.SetPrivateInt(3);
+    constexpr std::meta::info variableReflectionFloat = ^^TestingClass::publicFloat;
+    constexpr std::string_view categoryFloat          = bae::Reflection::ParseCategory<variableReflectionFloat>();
+    std::println("{} Category: {}", std::meta::identifier_of(variableReflectionFloat), categoryFloat);
 
-    std::println("Before {} {} reset: {}", std::meta::identifier_of(^^testingClassPrivate),
-                 "privateInt", testingClassPrivate.GetPrivateInt());
-    testingClassPrivate.SetPrivateInt(defaultTestingClass.Defaults.privateInt);
-    std::println("After {} {} reset: {}", std::meta::identifier_of(^^testingClassPrivate),
-                 "privateInt", testingClassPrivate.GetPrivateInt());
+    //*
+    constexpr std::meta::info variableReflectionInt = ^^TestingClass::publicInt;
+    constexpr std::string_view categoryInt          = bae::Reflection::ParseCategory<variableReflectionInt>();
+    std::println("{} Category: {}", std::meta::identifier_of(variableReflectionInt), categoryInt);
+
+    constexpr std::meta::info variableReflectionString = ^^TestingClass::publicString;
+    constexpr std::string_view categoryString          = bae::Reflection::ParseCategory<variableReflectionString>();
+    std::println("{} Category: {}", std::meta::identifier_of(variableReflectionString), categoryString);
+
+    constexpr std::meta::info variableReflectionStringDouble = ^^TestingClass::publicStringDouble;
+    constexpr std::string_view categoryStringDouble = bae::Reflection::ParseCategory<variableReflectionStringDouble>();
+    std::println("{} Category: {}", std::meta::identifier_of(variableReflectionStringDouble), categoryStringDouble);
+    //*/
 
 
     bae::BudgetEngine engine(window);
