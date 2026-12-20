@@ -36,32 +36,20 @@ int main(int, char*[])
 }
 
 
+template<std::meta::info VariableInfo>
+constexpr auto PrintCategoryData()
+{
+    constexpr std::string_view category = bae::Reflection::ParseCategory<VariableInfo>();
+    std::println("{} Category: {}", std::meta::identifier_of(VariableInfo), category);
+};
+
 constexpr void CategoryTest()
 {
     std::println();
 
-    // constexpr auto PrintCategoryData = [&](std::meta::info variableInfo)
-    // {
-    //     constexpr std::string_view categoryFloat = bae::Reflection::ParseCategory<variableInfo>();
-    //     // Substitution failed with Reflection = <empty>
-    //     std::println("{} Category: {}", std::meta::identifier_of(variableInfo), categoryFloat);
-    // };
-
-
-    constexpr std::meta::info variableReflectionFloat = ^^TestingClass::publicFloat;
-    constexpr std::string_view categoryFloat          = bae::Reflection::ParseCategory<variableReflectionFloat>();
-    std::println("{} Category: {}", std::meta::identifier_of(variableReflectionFloat), categoryFloat);
-
-    constexpr std::meta::info variableReflectionInt = ^^TestingClass::publicInt;
-    constexpr std::string_view categoryInt          = bae::Reflection::ParseCategory<variableReflectionInt>();
-    std::println("{} Category: {}", std::meta::identifier_of(variableReflectionInt), categoryInt);
-
-    constexpr std::meta::info variableReflectionString = ^^TestingClass::publicString;
-    constexpr std::string_view categoryString          = bae::Reflection::ParseCategory<variableReflectionString>();
-    std::println("{} Category: {}", std::meta::identifier_of(variableReflectionString), categoryString);
-
-    // constexpr std::meta::info variableReflectionStringDouble = ^^TestingClass::publicStringDouble;
-    // constexpr std::string_view categoryStringDouble = bae::Reflection::ParseCategory<variableReflectionStringDouble>();
-    // std::println("{} Category: {}", std::meta::identifier_of(variableReflectionStringDouble),
-    //              categoryStringDouble);
+    PrintCategoryData<^^TestingClass::publicFloat>();
+    PrintCategoryData<^^TestingClass::publicInt>();
+    PrintCategoryData<^^TestingClass::publicString>();
+    // PrintCategoryData<^^TestingClass::publicStringDouble>();
+    PrintCategoryData<^^TestingClass::publicSpecialSymbols>();
 }
