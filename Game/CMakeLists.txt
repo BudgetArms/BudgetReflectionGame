@@ -28,7 +28,7 @@ endif()
 
 add_executable(${PROJECT_NAME} ${TARGET_PARAM}
     #    "Main.cpp"
-    "TestReflection.cpp"
+    "TestCategory.cpp"
 )
 
 
