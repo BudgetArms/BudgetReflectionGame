@@ -3,6 +3,16 @@ Uses [BudgetArmsEngine](https://github.com/BudgetArms/BudgetArmsEngine) to creat
 
 # Features
 - Categories and subcategories, `[[=bae::Reflection::Category("Foo|Bar") int fizzBar{};`
+- Custom Errors when an annotation is incorrectly applied (currently only happens for Categories)
+
+To be implemented:
+- Namespace parsing
+- Visibility/Access specifiers
+- ImGui Outliner
+- Clamp Min/Max for specific types
+- Attach Getters/Settters Functions to Variable (called in outliner)
+- Custom Errors when an annotation is incorrectly applied for:
+- - Visibility/Access, Clamp and Getter/Setter annotation specifiers
 
 # GCC MinGW Download
 
