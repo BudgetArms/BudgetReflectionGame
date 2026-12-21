@@ -1,7 +1,10 @@
 # BudgetReflectionGame
 Uses [BudgetArmsEngine](https://github.com/BudgetArms/BudgetArmsEngine) to create an example of the C++26 reflection features.
 
-# Tutorial
+# Features
+- Categories and subcategories, `[[=bae::Reflection::Category("Foo|Bar") int fizzBar{};`
+
+# GCC MinGW Download
 
 Download GCC 16.2 or higher:
 - https://github.com/niXman/mingw-builds-binaries releases.
