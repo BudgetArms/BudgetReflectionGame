@@ -11,15 +11,17 @@ public:
     int publicNoAnnotation{ 5 };
     [[=bae::Reflection::Category{ "WorkingCategory" }]] float publicCategory{ 5 };
     [[=1]] [[=12]] std::string_view publicNoCategory{ "Reflection World!" };
-
+    
     // Throws if two Categories when ParseCategory is called on it
     [[=bae::Reflection::Category("Hello")]] [[=bae::Reflection::Category("World")]]
     std::string_view publicDoubleCategory{ "Reflection World Double!" };
+    // [[=bae::Reflection::Category("")]] std::string_view publicEmptyCategory{ "EmptyCategory" };
     // [[=bae::Reflection::Category("shit-?\\-")]] std::string_view publicSpecialSymbolsInvalid{ "SpecialInvalidSymbol" };
     [[=bae::Reflection::Category("Special Characters -_-")]] std::string_view publicSpecialSymbols{ "SpecialValid" };
     // [[=bae::Reflection::Category("-_-")]] std::string_view publicOnlySpecialSymbols{ "SpecialInvalid" };
-    [[=bae::Reflection::Category("Player||Health")]] std::string publicThisShouldBeInvalid{ "ShouldBeInvalid" };
-    // [[=bae::Reflection::Category("")]] std::string publicEmptyCategory{ "EmptyCategory" };
+    // [[=bae::Reflection::Category("Player||Health")]] std::string publicEmptySubCategory{ "EmptySubCategory" };
+    // [[=bae::Reflection::Category("Emoji🥧")]] std::string publicEmojiCategory{ "EmojiCategory" };
+
 
     int GetPrivateInt() const { return privateInt; };
     void SetPrivateInt(int integer) { privateInt = integer; };
@@ -55,8 +57,10 @@ constexpr void CategoryParsingExample()
     PrintCategoryData<^^TestingClass::publicNoCategory>();
     PrintCategoryData<^^TestingClass::publicNoCategory>();
     // PrintCategoryData<^^TestingClass::publicDoubleCategory>(); // commented bc 2 category, but only fails when parsing
+    // PrintCategoryData<^^TestingClass::publicEmptyCategory>();  // variable commented bc category invalid
+    // PrintCategoryData<^^TestingClass::publicSpecialSymbolsInvalid>();
     PrintCategoryData<^^TestingClass::publicSpecialSymbols>();
     // PrintCategoryData<^^TestingClass::publicOnlySpecialSymbols>(); // variable commented bc category invalid
-    PrintCategoryData<^^TestingClass::publicThisShouldBeInvalid>();
-    // PrintCategoryData<^^TestingClass::publicEmptyCategory>();  // variable commented bc category invalid
+    // PrintCategoryData<^^TestingClass::publicEmptySubCategory>();
+    // PrintCategoryData<^^TestingClass::publicEmojiCategory>();
 }
