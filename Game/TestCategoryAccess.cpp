@@ -14,6 +14,7 @@
 #include "Reflection/ToString.hpp"
 
 #include "Player.hpp"
+#include "Enemy.hpp"
 
 
 constexpr void ParsingCategoryAccesssExample();
@@ -53,12 +54,23 @@ constexpr void ParsingCategoryAccesssExample()
     (void) health;
     std::println("Health: {}", health);
 
-    // Get Health at (soon to be) Compile time
-    // Class Constructor should be Constexpr to be able to use constexpr ClassDefaults (WIP-feature)
-    auto playerDefaults = bae::Reflection::ClassDefaults<Game::Player>().Defaults;
+    // Get Player Health at Runtime, due Player Constructor not being constexpr
+    auto playerDefaults = bae::Reflection::ClassDefaults<Game::Player>{};
 
-    float healthDefault = playerDefaults.Health;
-    std::println("Health Default: {}", healthDefault);
+    float playerHealthDefault = playerDefaults.Health;
+    std::println("Player Health Default: {}", playerHealthDefault);
+
+    const glm::vec2 playerVelocityDefault = playerDefaults.Velocity;
+    std::println("PlayerVelocity Default: {}", glm::to_string(playerVelocityDefault));
+
+
+    std::println();
+
+
+    // Get Enemy Health at Compile time
+    constexpr auto enemyDefaults = bae::Reflection::ClassDefaults<Game::Enemy>{};
+    constexpr float enemyHealthDefault = enemyDefaults.Health;
+    std::println("Enemy Health Default: {}", enemyHealthDefault);
 
     glm::vec2 velocityDefault = playerDefaults.Velocity;
     std::println("Velocity Default: {}", glm::to_string(velocityDefault));

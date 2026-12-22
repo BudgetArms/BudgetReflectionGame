@@ -32,6 +32,7 @@ add_executable(${PROJECT_NAME} ${TARGET_PARAM}
     #    "TestAccess.cpp"
     "TestCategoryAccess.cpp"
     "Player.cpp"
+    "Enemy.cpp"
 )
 
 
