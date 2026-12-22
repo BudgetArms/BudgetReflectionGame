@@ -12,7 +12,7 @@ To be implemented:
 - Clamp Min/Max for specific types
 - Attach Getters/Settters Functions to Variable (called in outliner)
 - Custom Errors when an annotation is incorrectly applied for:
-  - Visibility/Access, Clamp and Getter/Setter annotation specifiers
+  - Clamp and Getter/Setter annotation specifiers
 
 
 # MinGW GCC Download (Windows)
