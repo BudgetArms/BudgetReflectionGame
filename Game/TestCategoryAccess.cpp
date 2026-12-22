@@ -21,7 +21,6 @@ constexpr void ParsingCategoryAccesssExample();
 int main(int, char*[])
 {
     ParsingCategoryAccesssExample();
-
     return 0;
 }
 

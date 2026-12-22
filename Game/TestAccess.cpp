@@ -29,8 +29,6 @@ constexpr void AccessParsingExample();
 int main(int, char*[])
 {
     AccessParsingExample();
-
-    std::cin.get();
     return 0;
 }
 
