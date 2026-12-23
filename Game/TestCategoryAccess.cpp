@@ -48,7 +48,7 @@ constexpr void ParsingCategoryAccesssExample()
     PrintCategoryAccessData<^^Game::Player::Velocity>();
     
     // Get Health at runtime
-    Game::Player player{};
+    Game::Player player{ glm::vec3(1.f, 2.f, 3.f) };
     constexpr std::meta::info info = ^^Game::Player::Health;
     float health = player.*std::meta::extract<float Game::Player::*>(info);
     (void) health;
@@ -61,7 +61,7 @@ constexpr void ParsingCategoryAccesssExample()
     std::println("Player Health Default: {}", playerHealthDefault);
 
     const glm::vec2 playerVelocityDefault = playerDefaults.Velocity;
-    std::println("PlayerVelocity Default: {}", glm::to_string(playerVelocityDefault));
+    std::println("Player Velocity Default: {}", glm::to_string(playerVelocityDefault));
 
 
     std::println();
@@ -69,11 +69,12 @@ constexpr void ParsingCategoryAccesssExample()
 
     // Get Enemy Health at Compile time
     constexpr auto enemyDefaults = bae::Reflection::ClassDefaults<Game::Enemy>{};
+
     constexpr float enemyHealthDefault = enemyDefaults.Health;
     std::println("Enemy Health Default: {}", enemyHealthDefault);
 
-    glm::vec2 velocityDefault = playerDefaults.Velocity;
-    std::println("Velocity Default: {}", glm::to_string(velocityDefault));
+    constexpr glm::vec2 enemyTargetPositionDefault = enemyDefaults.TargetPosition;
+    std::println("Enemy TargetPosition Default: {}", glm::to_string(enemyTargetPositionDefault));
 
 
     /*

@@ -1,14 +1,21 @@
 #include "Player.hpp"
 
+#include <glm/glm.hpp>
+
+#define GLM_ENABLE_EXPERIMENTAL
+#include <glm/gtx/string_cast.hpp>
+
+
 #include <print>
 
 
 using namespace Game;
 
 
-Player::Player()
+Player::Player(const glm::vec3& velocity)
 {
-    std::println("Player ctor");
+    Velocity = velocity;
+    std::println("Player ctor, Velocity: {}", glm::to_string(Velocity));
 }
  
 
