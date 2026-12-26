@@ -8,7 +8,7 @@
 
 namespace Game
 {
-    class Player
+    class [[=bae::Reflection::Access::Editable]] Player
     {
     public:
         explicit Player(const glm::vec3& velocity = {});
