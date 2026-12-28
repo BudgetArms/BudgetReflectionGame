@@ -9,8 +9,6 @@
 #include <exception>
 #include <filesystem>
 #include <memory>
-#include <print>
-#include <meta>
 
 
 // External libraries includes
@@ -18,8 +16,10 @@
 #include <Windows.h>
 #endif
 
+#include <imgui.h>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
+
 
 #ifdef STEAMWORKS_ENABLED
 #pragma warning (push)
@@ -40,6 +40,7 @@
 #include "Editor/Editor.hpp"
 #include "Managers/ResourceManager.hpp"
 #include "Managers/SceneManager.hpp"
+#include "Singletons/GameTime.hpp"
 #include "Wrappers/Texture2D.hpp"
 
 
@@ -130,6 +131,12 @@ void Start()
 
     auto& editor = bae::Editor::GetInstance();
     editor.Init();
+
+    editor.AddWindow("FPS Window", []()
+    {
+        const std::string text = std::format("FPS: {:.0f}", bae::GameTime::GetInstance().GetFPS());
+        ImGui::Text(text.c_str(), text.size());
+    });
 }
 
 void LoadFpsCounterScene()
