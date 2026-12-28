@@ -37,6 +37,7 @@
 #include "Core/Logger.hpp"
 #include "Core/Renderer.hpp"
 #include "Core/Scene.hpp"
+#include "Editor/Editor.hpp"
 #include "Managers/ResourceManager.hpp"
 #include "Managers/SceneManager.hpp"
 #include "Wrappers/Texture2D.hpp"
@@ -132,6 +133,9 @@ void Start()
 {
     LoadFpsCounterScene();
     LoadGameNameScene();
+
+    auto& editor = bae::Editor::GetInstance();
+    editor.Init();
 }
 
 void LoadFpsCounterScene()
