@@ -59,7 +59,6 @@
 
 namespace fs = std::filesystem;
 
-static void Start();
 
 [[maybe_unused]] static void LoadFpsCounterScene();
 [[maybe_unused]] static void LoadGameNameScene();
@@ -84,9 +83,6 @@ int main(int, char*[])
     #else
     bae::Logger::LogNormal("VLD is disabled");
     #endif
-
-    std::println();
-
 
     bae::Utils::Window window{ g_GameName, "./Resources/", 992, 450, false };
 
@@ -123,8 +119,6 @@ int main(int, char*[])
     bae::SteamManager::GetInstance().Shutdown();
     #endif
 
-    std::println();
-    std::println();
     return 0;
 }
 
