@@ -1,5 +1,5 @@
 ﻿// VLD include
-#if _DEBUG && __has_include(<vld.h>)
+#if !NDEBUG && __has_include(<vld.h>)
 #include <vld.h>
 #endif
 
@@ -70,7 +70,7 @@ const std::string g_GameName = "Reflection Property Examples";
 int main(int, char*[])
 {
     // to fix const std::chrono::zoned_time* (fake) leaks
-    #if _DEBUG && __has_include(<vld.h>)
+    #if !NDEBUG && __has_include(<vld.h>)
     VLDDisable();
     (void)std::chrono::current_zone();
     VLDEnable();
@@ -78,7 +78,7 @@ int main(int, char*[])
 
     bae::Logger::Initialize(g_GameName, bae::LogVerbosity::Normal);
 
-    #if _DEBUG && __has_include(<vld.h>)
+    #if !NDEBUG && __has_include(<vld.h>)
     bae::Logger::LogSuccess("VLD is enabled");
     #else
     bae::Logger::LogNormal("VLD is disabled");
