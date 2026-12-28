@@ -44,8 +44,9 @@ else()
     target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wpedantic -Werror)
 endif()
 
-if(NOT MSVC)
+if(MINGW)
     target_link_libraries(${PROJECT_NAME} PRIVATE stdc++exp)
+    target_link_libraries(${ENGINE_NAME} PRIVATE stdc++exp)
 endif()
 
 if(EMSCRIPTEN)
