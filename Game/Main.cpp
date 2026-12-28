@@ -8,6 +8,7 @@
 // used for std::terminate
 #include <exception>
 #include <filesystem>
+#include <print>
 #include <memory>
 
 
@@ -136,6 +137,27 @@ void Start()
     {
         const std::string text = std::format("FPS: {:.0f}", bae::GameTime::GetInstance().GetFPS());
         ImGui::Text(text.c_str(), text.size());
+    });
+
+    editor.AddWindow("Details", []()
+    {
+        static float value      = 10.f;
+        float defaultFloatValue = 1.f;
+
+        ImGui::Text("Float Value");
+        ImGui::SameLine();
+
+        ImGui::SetNextItemWidth(80.0f);
+        ImGui::InputFloat("##FloatValue", &value);
+
+        if(value != defaultFloatValue)
+        {
+            ImGui::SameLine();
+            if(ImGui::Button("Reset"))
+            {
+                value = defaultFloatValue;
+            }
+        }
     });
 }
 
