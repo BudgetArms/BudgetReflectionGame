@@ -27,13 +27,13 @@ if(NOT MSVC)
 endif()
 
 add_executable(${PROJECT_NAME} ${TARGET_PARAM}
-    #    "Main.cpp"
+    "Main.cpp"
     #    "TestCategory.cpp"
     #    "TestAccess.cpp"
     #    "TestCategoryAccess.cpp"
-    "TestNamespaces.cpp"
-    "Player.cpp"
-    "Enemy.cpp"
+    #    "TestNamespaces.cpp"
+    #    "Player.cpp"
+    #    "Enemy.cpp"
 )
 
 
