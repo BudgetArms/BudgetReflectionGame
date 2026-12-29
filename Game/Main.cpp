@@ -57,6 +57,9 @@
 
 
 // Game Includes
+#include "Base/TestFunctions.hpp"
+#include "Components/EnemyComponent.hpp"
+#include "Components/PlayerComponent.hpp"
 
 
 namespace fs = std::filesystem;
@@ -138,6 +141,8 @@ void Start()
         const std::string text = std::format("FPS: {:.0f}", bae::GameTime::GetInstance().GetFPS());
         ImGui::Text(text.c_str(), text.size());
     });
+
+    Test::PrintParsedNamespace<^^Game>();
 
     editor.AddWindow("Details", []()
     {
