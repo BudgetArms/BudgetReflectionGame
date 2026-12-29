@@ -11,12 +11,12 @@ C++ 26 or higher is required.
 # Features
 
 - Categories and subcategories, `[[=bae::Reflection::Category("Foo|Bar") int fizzBar{};`
-- Visibility/Access specifiers
-- Custom Errors when an annotation is incorrectly applied: Categories & Access Specifiers
+- Visibility/Access specifiers, `[[=bae::Reflection::Access::Editable]] float fooBar{};`
+- Custom Errors when an annotation is incorrectly applied
+- Namespace parsing
 
 To be implemented:
 
-- Namespace parsing
 - ImGui Outliner
 - Clamp Min/Max for specific types
 - Attach Getters/Settters Functions to Variable (called in outliner)
