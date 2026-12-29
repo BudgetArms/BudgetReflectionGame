@@ -2,16 +2,17 @@
 
 #include <glm/glm.hpp>
 
+#include "Components/Component.hpp"
 #include "Reflection/Access.hpp"
 #include "Reflection/Category.hpp"
 
 
-namespace Game
+namespace Game::Components
 {
-    class [[=bae::Reflection::Access::Editable]] Player
+    class [[=bae::Reflection::Access::Editable]] PlayerComponent : public bae::Component
     {
     public:
-        explicit Player(const glm::vec3& velocity = {});
+        explicit PlayerComponent(bae::GameObject& gameObject, const glm::vec3& velocity = {});
 
         [[nodiscard]] glm::vec2 GetPosition() const;
         void SetPosition(const glm::vec2& position);

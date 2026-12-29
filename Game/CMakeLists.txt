@@ -29,12 +29,13 @@ endif()
 add_executable(${PROJECT_NAME} ${TARGET_PARAM}
     "Main.cpp"
     "Base/TestFunctions.hpp"
+    "Components/EnemyComponent.cpp"
+    "Components/PlayerComponent.cpp"
+
     #    "TestCategory.cpp"
     #    "TestAccess.cpp"
     #    "TestCategoryAccess.cpp"
     #    "TestNamespaces.cpp"
-    #    "Player.cpp"
-    #    "Enemy.cpp"
 )
 
 
