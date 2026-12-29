@@ -147,31 +147,64 @@ void Start()
     Test::PrintParsedNamespace<^^Game, true>();
 
 
+    static std::vector<std::pair<std::string, int>> items
+    {
+        { "Apple", 5 },
+        { "Pear", 10 },
+        { "Banana", 15 },
+    };
+
+    static std::optional<std::size_t> selected;
+
     editor.AddWindow("Inspector", bae::DockSlot::Right, []()
     {
-        ImGui::Text("hehee Value");
-        ImGui::SameLine();
+        ImGui::Text("Items:");
+
+        for(std::size_t i{}; i < items.size(); ++i)
+        {
+            if(ImGui::Selectable(items[i].first.c_str(), selected == i))
+            {
+                selected = i;
+            }
+        }
     });
 
     editor.AddWindow("Details", bae::DockSlot::Right, []()
     {
-        static float value                = 10.f;
-        constexpr float defaultFloatValue = 1.f;
+        // Property Field
+        {
+            static float value                = 10.f;
+            constexpr float defaultFloatValue = 1.f;
+            ImGui::Text("Float Value");
+            ImGui::SameLine();
 
-        ImGui::Text("Float Value");
+            ImGui::SetNextItemWidth(50.0f);
+            ImGui::InputFloat("##FloatValue", &value);
+
+            if(value != defaultFloatValue)
+            {
+                ImGui::SameLine();
+                if(ImGui::Button("Reset"))
+                {
+                    value = defaultFloatValue;
+                }
+            }
+        }
+
+        // Info selected
+        if(!selected || *selected >= items.size())
+        {
+            ImGui::TextUnformatted("Nothing selected");
+            return;
+        }
+
+        auto& [itemString, itemPrice] = items[*selected];
+        const std::string itemText    = std::format("Item {}", itemString);
+        ImGui::Text(itemText.c_str());
         ImGui::SameLine();
 
         ImGui::SetNextItemWidth(50.0f);
-        ImGui::InputFloat("##FloatValue", &value);
-
-        if(value != defaultFloatValue)
-        {
-            ImGui::SameLine();
-            if(ImGui::Button("Reset"))
-            {
-                value = defaultFloatValue;
-            }
-        }
+        ImGui::InputInt("##Item", &itemPrice, 0, 0);
     });
 }
 
