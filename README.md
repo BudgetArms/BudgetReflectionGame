@@ -12,8 +12,12 @@ C++ 26 or higher is required.
 
 - Categories and subcategories, `[[=bae::Reflection::Category("Foo|Bar") int fizzBar{};`
 - Visibility/Access specifiers, `[[=bae::Reflection::Access::Editable]] float fooBar{};`
-- Custom Errors when an annotation is incorrectly applied
-- Namespace parsing
+- Namespace parsing `bae::Reflection::ParseNamespace<^^Game, bRecursiveNamespaceSearch>();`
+- Custom Errors for:
+  - Parsing Namespace when the input is not a namespace
+  - Variable `Category` has special symbols, besides the allowed `-`, `_` and `|` symbols
+  - Variable has more than one `Category` specifier (detected when parsing)
+  - Variable has more than one `Access` specifier (detected when parsing)
 
 To be implemented:
 
