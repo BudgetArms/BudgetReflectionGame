@@ -17,11 +17,11 @@
 #include "Components/PlayerComponent.hpp"
 
 
-constexpr void ParsingCategoryAccesssExample();
+constexpr void ParsingCategoryAccessExample();
 
 int main(int, char*[])
 {
-    ParsingCategoryAccesssExample();
+    ParsingCategoryAccessExample();
     return 0;
 }
 
@@ -39,7 +39,7 @@ constexpr auto PrintCategoryAccessData()
         );
 };
 
-constexpr void ParsingCategoryAccesssExample()
+constexpr void ParsingCategoryAccessExample()
 {
     std::println();
 
