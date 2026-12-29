@@ -28,6 +28,7 @@ endif()
 
 add_executable(${PROJECT_NAME} ${TARGET_PARAM}
     "Main.cpp"
+    "Base/TestFunctions.hpp"
     #    "TestCategory.cpp"
     #    "TestAccess.cpp"
     #    "TestCategoryAccess.cpp"
