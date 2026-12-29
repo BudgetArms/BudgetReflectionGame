@@ -1,8 +1,6 @@
-#include <print>
-
-#include "Enemy.hpp"
-#include "Player.hpp"
 #include "Base/TestFunctions.hpp"
+#include "Components/EnemyComponent.hpp"
+#include "Components/PlayerComponent.hpp"
 
 
 namespace Game {}
