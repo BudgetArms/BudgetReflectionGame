@@ -11,18 +11,18 @@
 
 namespace Test
 {
-    template<std::meta::info Namespace>
+    template<std::meta::info Namespace, bool bRecursiveNamespaceSearch>
         requires bae::Reflection::TemplateArgumentMustBeNamespace<Namespace>
     constexpr void PrintParsedNamespace();
 }
 
 
-template<std::meta::info Namespace>
+template<std::meta::info Namespace, bool bRecursiveNamespaceSearch>
     requires bae::Reflection::TemplateArgumentMustBeNamespace<Namespace>
 constexpr void Test::PrintParsedNamespace()
 {
     std::println();
-    static constexpr auto namespaceData = bae::Reflection::ParseNamespace<Namespace>();
+    static constexpr auto namespaceData = bae::Reflection::ParseNamespace<Namespace, bRecursiveNamespaceSearch>();
     template for(constexpr bae::Reflection::ClassData classData : namespaceData)
     {
         constexpr auto className                      = classData.Name;

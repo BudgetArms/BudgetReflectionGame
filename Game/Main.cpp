@@ -142,7 +142,7 @@ void Start()
         ImGui::Text(text.c_str(), text.size());
     });
 
-    Test::PrintParsedNamespace<^^Game>();
+    Test::PrintParsedNamespace<^^Game, true>();
 
     editor.AddWindow("Details", []()
     {
