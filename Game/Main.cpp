@@ -136,23 +136,32 @@ void Start()
     auto& editor = bae::Editor::GetInstance();
     editor.Init();
 
-    editor.AddWindow("FPS Window", []()
+    editor.AddWindow("FPS Window", bae::DockSlot::Floating, []()
     {
+        ImGui::SetWindowPos(ImVec2(0, 360), ImGuiCond_FirstUseEver);
+
         const std::string text = std::format("FPS: {:.0f}", bae::GameTime::GetInstance().GetFPS());
         ImGui::Text(text.c_str(), text.size());
     });
 
     Test::PrintParsedNamespace<^^Game, true>();
 
-    editor.AddWindow("Details", []()
+
+    editor.AddWindow("Inspector", bae::DockSlot::Right, []()
     {
-        static float value      = 10.f;
-        float defaultFloatValue = 1.f;
+        ImGui::Text("hehee Value");
+        ImGui::SameLine();
+    });
+
+    editor.AddWindow("Details", bae::DockSlot::Right, []()
+    {
+        static float value                = 10.f;
+        constexpr float defaultFloatValue = 1.f;
 
         ImGui::Text("Float Value");
         ImGui::SameLine();
 
-        ImGui::SetNextItemWidth(80.0f);
+        ImGui::SetNextItemWidth(50.0f);
         ImGui::InputFloat("##FloatValue", &value);
 
         if(value != defaultFloatValue)
@@ -177,8 +186,8 @@ void LoadFpsCounterScene()
 
     const bae::WindowSize windowSize = bae::Renderer::GetInstance().GetSDLWindowSize();
 
-    fpsCounter->SetWorldLocation({ windowSize.Width, 0.f });
-    fpsCounter->AddLocation({ -75.f, 5.f });
+    fpsCounter->SetWorldLocation({ 0.f, windowSize.Height });
+    fpsCounter->AddLocation({ 10.f, -25.f });
 
     fpsScene.Add(std::move(fpsCounter));
 }
