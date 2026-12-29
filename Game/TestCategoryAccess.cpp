@@ -29,14 +29,14 @@ int main(int, char*[])
 template<std::meta::info VariableInfo>
 constexpr auto PrintCategoryAccessData()
 {
-    constexpr std::string_view category = bae::Reflection::ParseCategory<VariableInfo>();
+    constexpr std::string_view category      = bae::Reflection::ParseCategory<VariableInfo>();
     constexpr bae::Reflection::Access access = bae::Reflection::ParseAccess<VariableInfo>();
 
-    std::println("{} in Category {} with Access: {}", 
-        std::meta::identifier_of(VariableInfo), 
-        category,
-        bae::Reflection::EnumToString(access)
-        );
+    std::println("{} in Category {} with Access: {}",
+                 std::meta::identifier_of(VariableInfo),
+                 category,
+                 bae::Reflection::EnumToString(access)
+    );
 };
 
 constexpr void ParsingCategoryAccessExample()
@@ -84,19 +84,19 @@ constexpr void ParsingCategoryAccessExample()
     // player is an object, not a type
     PrintCategoryAccessData<^^playerDefaults.Position>(); // parse error in template argument list
      //*/
-     
-     /*
-     constexpr auto context = std::meta::access_context::unchecked();
-     static constexpr auto playerMembers = std::define_static_array(
-        std::meta::nonstatic_data_members_of(^^Game::Player, context));
-        
-    static constexpr auto playerPrivateMembers = 
-        std::define_static_array(playerMembers | std::views::filter([](std::meta::info member)
-            {
-                return std::meta::access_of(member) == std::meta::access_context::unchecked();
-            })
-        );
 
-     PrintCategoryAccessData<playerPrivateMembers[0]>();
-     */
+    /*
+    constexpr auto context = std::meta::access_context::unchecked();
+    static constexpr auto playerMembers = std::define_static_array(
+       std::meta::nonstatic_data_members_of(^^Game::Player, context));
+       
+   static constexpr auto playerPrivateMembers = 
+       std::define_static_array(playerMembers | std::views::filter([](std::meta::info member)
+           {
+               return std::meta::access_of(member) == std::meta::access_context::unchecked();
+           })
+       );
+
+    PrintCategoryAccessData<playerPrivateMembers[0]>();
+    */
 }

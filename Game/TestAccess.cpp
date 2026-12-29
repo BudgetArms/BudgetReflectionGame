@@ -3,7 +3,6 @@
 #include <print>
 
 #include "Reflection/Access.hpp"
-#include "Reflection/Category.hpp"
 #include "Reflection/ToString.hpp"
 
 
@@ -12,9 +11,9 @@ class TestingClass
 public:
     float publicNoAnnotation{ -1.1f };
     [[=1]] [[=12]] float publicNoAccess{ 0.0f };
-    [[=bae::Reflection::Access::Editable]]  float publicAccessEditable{ 1.1f };
-    [[=bae::Reflection::Access::Constant]]  float publicAccessConstant{ 2.2f };
-    [[=bae::Reflection::Access::Hidden]]  float publicAccessHidden{ 3.3f };
+    [[=bae::Reflection::Access::Editable]] float publicAccessEditable{ 1.1f };
+    [[=bae::Reflection::Access::Constant]] float publicAccessConstant{ 2.2f };
+    [[=bae::Reflection::Access::Hidden]] float publicAccessHidden{ 3.3f };
     [[=bae::Reflection::Access::Hidden]] [[=bae::Reflection::Access::Constant]] float publicAccessDouble{ 4.4f };
 
     [[nodiscard]] float GetPrivateFloat() const { return privateFloat; };
