@@ -155,22 +155,23 @@ void Start()
     Test::PrintParsedNamespace<^^Game, true>();
 
 
-    static std::vector<std::pair<std::string, int>> items
-    {
-        { "Apple", 5 },
-        { "Pear", 10 },
-        { "Banana", 15 },
-    };
-
     static std::optional<std::size_t> selected;
 
     editor.AddWindow("Inspector", bae::DockSlot::Right, []()
     {
-        ImGui::Text("Items:");
+        std::vector<bae::GameObject*> gameObjects{};
 
-        for(std::size_t i{}; i < items.size(); ++i)
+        const std::vector<std::shared_ptr<bae::Scene>>& scenes = bae::SceneManager::GetInstance().GetScenes();
+        for(const std::shared_ptr<bae::Scene>& scene : scenes)
         {
-            if(ImGui::Selectable(items[i].first.c_str(), selected == i))
+            gameObjects.append_range(scene->GetObjects());
+        }
+
+        ImGui::Text("GameObjects:");
+
+        for(std::size_t i{}; i < gameObjects.size(); ++i)
+        {
+            if(ImGui::Selectable(gameObjects[i]->GetName().c_str(), selected == i))
             {
                 selected = i;
             }
@@ -199,20 +200,29 @@ void Start()
             }
         }
 
+        std::vector<bae::GameObject*> gameObjects{};
+
+        const std::vector<std::shared_ptr<bae::Scene>>& scenes = bae::SceneManager::GetInstance().GetScenes();
+        for(const std::shared_ptr<bae::Scene>& scene : scenes)
+        {
+            gameObjects.append_range(scene->GetObjects());
+        }
+
         // Info selected
-        if(!selected || *selected >= items.size())
+        if(!selected || *selected >= gameObjects.size())
         {
             ImGui::TextUnformatted("Nothing selected");
             return;
         }
 
-        auto& [itemString, itemPrice] = items[*selected];
-        const std::string itemText    = std::format("Item {}", itemString);
+        bae::GameObject* gameObject = gameObjects[*selected];
+        const std::string itemText  = std::format("{}", gameObject->GetName());
         ImGui::Text(itemText.c_str());
         ImGui::SameLine();
 
         ImGui::SetNextItemWidth(50.0f);
-        ImGui::InputInt("##Item", &itemPrice, 0, 0);
+        int value = 5;
+        ImGui::InputInt("##Item", &value, 0, 0);
     });
 }
 
