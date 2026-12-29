@@ -13,8 +13,8 @@
 #include "Reflection/Category.hpp"
 #include "Reflection/ToString.hpp"
 
-#include "Components/EnemyComponent.hpp"
-#include "Components/PlayerComponent.hpp"
+#include "../Components/EnemyComponent.hpp"
+#include "../Components/PlayerComponent.hpp"
 
 
 constexpr void ParsingCategoryAccessExample();
@@ -50,7 +50,8 @@ constexpr void ParsingCategoryAccessExample()
     PrintCategoryAccessData<^^gc::PlayerComponent::Velocity>();
 
     // Get Health at runtime
-    Game::Player player{ glm::vec3(1.f, 2.f, 3.f) };
+    bae::GameObject owner{ "Owner" };
+    gc::PlayerComponent player{ owner, glm::vec3(1.f, 2.f, 3.f) };
     constexpr std::meta::info info = ^^gc::PlayerComponent::Health;
     float health                   = player.*std::meta::extract<float gc::PlayerComponent::*>(info);
     (void)health;
