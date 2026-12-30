@@ -155,7 +155,8 @@ void Start()
     Test::PrintParsedNamespace<^^Game, true>();
 
 
-    static std::optional<std::size_t> selected;
+    // static std::optional<std::size_t> selected;
+    static bae::Component* selectedComponent{};
 
     editor.AddWindow("Inspector", bae::DockSlot::Right, []()
     {
@@ -167,13 +168,42 @@ void Start()
             gameObjects.append_range(scene->GetObjects());
         }
 
+
         ImGui::Text("GameObjects:");
 
-        for(std::size_t i{}; i < gameObjects.size(); ++i)
+        for(bae::GameObject* gameObject : gameObjects)
         {
-            if(ImGui::Selectable(gameObjects[i]->GetName().c_str(), selected == i))
+            if(!gameObject)
             {
-                selected = i;
+                continue;
+            }
+
+            // GameObject are expandable, but not selectable
+            if(ImGui::TreeNodeEx(
+                gameObject,
+                ImGuiTreeNodeFlags_SpanAvailWidth |
+                ImGuiTreeNodeFlags_OpenOnArrow,
+                "%s",
+                gameObject->GetName().c_str()))
+            {
+                auto& components = gameObject->GetComponents();
+
+                for(const std::unique_ptr<bae::Component>& component : components)
+                {
+                    if(!component)
+                    {
+                        continue;
+                    }
+
+                    const std::string name = typeid(*component).name();
+                    bool isSelected        = selectedComponent == component.get();
+                    if(ImGui::Selectable(name.data(), isSelected))
+                    {
+                        selectedComponent = component.get();
+                    }
+                }
+
+                ImGui::TreePop();
             }
         }
     });
@@ -200,24 +230,14 @@ void Start()
             }
         }
 
-        std::vector<bae::GameObject*> gameObjects{};
-
-        const std::vector<std::shared_ptr<bae::Scene>>& scenes = bae::SceneManager::GetInstance().GetScenes();
-        for(const std::shared_ptr<bae::Scene>& scene : scenes)
-        {
-            gameObjects.append_range(scene->GetObjects());
-        }
-
-        // Info selected
-        if(!selected || *selected >= gameObjects.size())
+        if(!selectedComponent)
         {
             ImGui::TextUnformatted("Nothing selected");
             return;
         }
 
-        bae::GameObject* gameObject = gameObjects[*selected];
-        const std::string itemText  = std::format("{}", gameObject->GetName());
-        ImGui::Text(itemText.c_str());
+        const std::string componentText = std::format("{}", typeid(*selectedComponent).name());
+        ImGui::Text(componentText.c_str());
         ImGui::SameLine();
 
         ImGui::SetNextItemWidth(50.0f);
