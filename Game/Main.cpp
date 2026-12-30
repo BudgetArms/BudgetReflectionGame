@@ -217,8 +217,8 @@ void Start()
             ImGui::Text("Float Value");
             ImGui::SameLine();
 
-            ImGui::SetNextItemWidth(50.0f);
-            ImGui::InputFloat("##FloatValue", &value);
+            ImGui::SetNextItemWidth(100.0f);
+            ImGui::DragFloat("##FloatValue", &value, 0.5f, 0.f, 0.f, "%.1f");
 
             if(value != defaultFloatValue)
             {
@@ -241,8 +241,8 @@ void Start()
         ImGui::SameLine();
 
         ImGui::SetNextItemWidth(50.0f);
-        int value = 5;
-        ImGui::InputInt("##Item", &value, 0, 0);
+        static int value = 5;
+        ImGui::DragInt("##Item", &value);
     });
 }
 
