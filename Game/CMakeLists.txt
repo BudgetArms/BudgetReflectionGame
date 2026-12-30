@@ -27,11 +27,11 @@ if(NOT MSVC)
 endif()
 
 add_executable(${PROJECT_NAME} ${TARGET_PARAM}
-    "Main.cpp"
+    #    "Main.cpp"
 
     #    "Tests/TestAccess.cpp"
     #    "Tests/TestCategory.cpp"
-    #    "Tests/TestClassDefaults.cpp"
+    "Tests/TestClassDefaults.cpp"
     #    "Tests/TestNamespaces.cpp"
 
     "Base/TestFunctions.hpp"
