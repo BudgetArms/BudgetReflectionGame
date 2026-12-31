@@ -65,9 +65,9 @@ constexpr void ClassDefaultsWidgetExample()
     std::println("WidgetConstexprDefault is correct");
 
 
-    auto widgetDefaults = bae::Reflection::ClassDefaults<Tests::Widget>{};
-    auto emptyIntArray  = std::span(widgetDefaults.emptyIntArray);
-    auto intArray       = std::span(widgetDefaults.IntArray);
+    auto widgetDefaults                 = bae::Reflection::ClassDefaults<Tests::Widget>{};
+    [[maybe_unused]] auto emptyIntArray = std::span(widgetDefaults.emptyIntArray);
+    [[maybe_unused]] auto intArray      = std::span(widgetDefaults.IntArray);
 
     assert(
         widgetDefaults.id == 0
