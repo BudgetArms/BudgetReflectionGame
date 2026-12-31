@@ -22,6 +22,13 @@ int main(int, char*[])
     return 0;
 }
 
+constexpr bool IsArrayZeroInitialized(const auto& array)
+{
+    return std::ranges::all_of(array, [](const auto& value) constexpr
+    {
+        return value == 0;
+    });
+};
 
 constexpr void ClassDefaultsWidgetExample()
 {
@@ -32,33 +39,27 @@ constexpr void ClassDefaultsWidgetExample()
      * but it still compiles, but show squiggly error lines under 'widgetDefaults'
     */
 
-    constexpr auto isZeroInitialized = [](const auto& array) constexpr
-    {
-        return std::ranges::all_of(array, [](const auto& value) constexpr
-        {
-            return value == 0;
-        });
-    };
 
     // making it static fixed the std::string errors
     static constexpr bae::Reflection::ClassDefaults<Tests::WidgetConstexpr> widgetConstexprDefaults;
 
-    constexpr auto emptyIntArrayConstexpr = std::define_static_array(widgetConstexprDefaults.emptyIntArray);
-    constexpr auto intArrayConstexpr      = std::define_static_array(widgetConstexprDefaults.IntArray);
-    // static constexpr auto floatVectorConstexpr = std::define_static_array(widgetConstexprDefaults.FloatVector);
+    constexpr auto emptyIntArrayConstexpr          = std::define_static_array(widgetConstexprDefaults.emptyIntArray);
+    constexpr auto intArrayConstexpr               = std::define_static_array(widgetConstexprDefaults.IntArray);
+    static constexpr auto charactersArrayConstexpr = std::define_static_array(widgetConstexprDefaults.characters);
+    static constexpr auto floatVectorConstexpr     = std::define_static_array(widgetConstexprDefaults.FloatVector);
 
     static_assert(
         widgetConstexprDefaults.id == 0
         && widgetConstexprDefaults.width == 100
         && widgetConstexprDefaults.height == 50
         && widgetConstexprDefaults.position == glm::vec2(0, 0)
-        && isZeroInitialized(emptyIntArrayConstexpr)
+        && IsArrayZeroInitialized(emptyIntArrayConstexpr)
         && intArrayConstexpr.size() == 2
-        && strlen(widgetConstexprDefaults.characters) == 4
+        && charactersArrayConstexpr.size() == 5
         && widgetConstexprDefaults.EmptyName == ""
         && widgetConstexprDefaults.Name == "name"
         && widgetConstexprDefaults.EmptyFloatVector.empty()
-        // && floatVectorConstexpr.size() == 5
+        && floatVectorConstexpr.size() == 5
         && widgetConstexprDefaults.EmptyFloatArray.empty()
         && widgetConstexprDefaults.FloatArray.size() == 10
       , "WidgetConstexprDefault doesn't match class"
@@ -66,7 +67,7 @@ constexpr void ClassDefaultsWidgetExample()
     std::println("WidgetConstexprDefault is correct");
 
 
-    auto widgetDefaults                 = bae::Reflection::ClassDefaults<Tests::Widget>{};
+    bae::Reflection::ClassDefaults<Tests::Widget> widgetDefaults;
     [[maybe_unused]] auto emptyIntArray = std::span(widgetDefaults.emptyIntArray);
     [[maybe_unused]] auto intArray      = std::span(widgetDefaults.IntArray);
 
@@ -75,7 +76,7 @@ constexpr void ClassDefaultsWidgetExample()
         && widgetDefaults.width == 100
         && widgetDefaults.height == 50
         && widgetDefaults.position == glm::vec2(0, 0)
-        && isZeroInitialized(emptyIntArray)
+        && IsArrayZeroInitialized(emptyIntArray)
         && intArray.size() == 2
         && strlen(widgetDefaults.characters) == 4
         && widgetDefaults.EmptyName == ""
