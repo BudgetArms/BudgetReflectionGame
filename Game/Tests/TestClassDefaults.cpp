@@ -40,7 +40,8 @@ constexpr void ClassDefaultsWidgetExample()
         });
     };
 
-    constexpr bae::Reflection::ClassDefaults<Tests::WidgetConstexpr> widgetConstexprDefaults;
+    // making it static fixed the std::string errors
+    static constexpr bae::Reflection::ClassDefaults<Tests::WidgetConstexpr> widgetConstexprDefaults;
 
     constexpr auto emptyIntArrayConstexpr = std::define_static_array(widgetConstexprDefaults.emptyIntArray);
     constexpr auto intArrayConstexpr      = std::define_static_array(widgetConstexprDefaults.IntArray);
@@ -54,8 +55,8 @@ constexpr void ClassDefaultsWidgetExample()
         && isZeroInitialized(emptyIntArrayConstexpr)
         && intArrayConstexpr.size() == 2
         && strlen(widgetConstexprDefaults.characters) == 4
-        // && widgetConstexprDefaults.EmptyName == ""
-        // && widgetConstexprDefaults.Name == "name"
+        && widgetConstexprDefaults.EmptyName == ""
+        && widgetConstexprDefaults.Name == "name"
         && widgetConstexprDefaults.EmptyFloatVector.empty()
         // && floatVectorConstexpr.size() == 5
         && widgetConstexprDefaults.EmptyFloatArray.empty()
