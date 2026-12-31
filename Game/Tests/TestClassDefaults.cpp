@@ -12,11 +12,11 @@
 #include "Reflection/ClassDefaults.hpp"
 
 
-constexpr void ClassDefaultsExample();
+constexpr void ClassDefaultsWidgetExample();
 
 int main(int, char*[])
 {
-    ClassDefaultsExample();
+    ClassDefaultsWidgetExample();
     return 0;
 }
 
@@ -65,7 +65,7 @@ private:
 };
 
 
-constexpr void ClassDefaultsExample()
+constexpr void ClassDefaultsWidgetExample()
 {
     /*
      * this works and compiles, but due int* pointer not being default initialized
