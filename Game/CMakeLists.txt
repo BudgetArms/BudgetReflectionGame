@@ -34,6 +34,9 @@ add_executable(${PROJECT_NAME} ${TARGET_PARAM}
     "Tests/TestClassDefaults.cpp"
     #    "Tests/TestNamespaces.cpp"
 
+    "Tests/Widget.hpp"
+
+
     "Base/TestFunctions.hpp"
     "Components/EnemyComponent.cpp"
     "Components/PlayerComponent.cpp"

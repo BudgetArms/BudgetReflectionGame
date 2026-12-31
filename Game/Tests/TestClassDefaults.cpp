@@ -11,6 +11,8 @@
 
 #include "Reflection/ClassDefaults.hpp"
 
+#include "Tests/Widget.hpp"
+
 
 constexpr void ClassDefaultsWidgetExample();
 
@@ -19,50 +21,6 @@ int main(int, char*[])
     ClassDefaultsWidgetExample();
     return 0;
 }
-
-
-class WidgetConstexpr
-{
-public:
-    constexpr WidgetConstexpr(int id_) : id(id_) {}
-
-private:
-    int id;
-    int width  = 100;
-    int height = 50;
-    glm::vec2 position;
-    int emptyIntArray[10];
-    int IntArray[2]{ 4, 3 };
-    char characters[5]{ "char" };
-    // std::string EmptyName;                           // returns error
-    // std::string Name{ "name" };                      // returns error
-    std::vector<float> EmptyFloatVector; // doesn't return error
-    // std::vector<float> FloatVector{ 1, 2, 3, 4, 5 }; // returns error
-    std::array<float, 0> EmptyFloatArray;
-    std::array<float, 10> FloatArray{ 1.f };
-};
-
-
-class Widget
-{
-public:
-    Widget(int id_) : id(id_) {}
-
-private:
-    int id;
-    int width  = 100;
-    int height = 50;
-    glm::vec2 position;
-    int emptyIntArray[10];
-    int IntArray[2]{ 4, 3 };
-    char characters[5]{ "char" };
-    std::string EmptyName;
-    std::string Name{ "name" };
-    std::vector<float> EmptyFloatVector;
-    std::vector<float> FloatVector{ 1, 2, 3, 4, 5 };
-    std::array<float, 0> EmptyFloatArray;
-    std::array<float, 10> FloatArray{ 1.f };
-};
 
 
 constexpr void ClassDefaultsWidgetExample()
@@ -82,7 +40,7 @@ constexpr void ClassDefaultsWidgetExample()
         });
     };
 
-    constexpr bae::Reflection::ClassDefaults<WidgetConstexpr> widgetConstexprDefaults;
+    constexpr bae::Reflection::ClassDefaults<Tests::WidgetConstexpr> widgetConstexprDefaults;
 
     constexpr auto emptyIntArrayConstexpr = std::define_static_array(widgetConstexprDefaults.emptyIntArray);
     constexpr auto intArrayConstexpr      = std::define_static_array(widgetConstexprDefaults.IntArray);
@@ -107,7 +65,7 @@ constexpr void ClassDefaultsWidgetExample()
     std::println("WidgetConstexprDefault is correct");
 
 
-    auto widgetDefaults = bae::Reflection::ClassDefaults<Widget>{};
+    auto widgetDefaults = bae::Reflection::ClassDefaults<Tests::Widget>{};
     auto emptyIntArray  = std::span(widgetDefaults.emptyIntArray);
     auto intArray       = std::span(widgetDefaults.IntArray);
 
