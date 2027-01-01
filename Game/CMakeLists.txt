@@ -31,6 +31,7 @@ add_executable(${PROJECT_NAME} ${TARGET_PARAM}
 
     #    "Tests/TestAccess.cpp"
     #    "Tests/TestCategory.cpp"
+    #    "Tests/TestClamp.cpp"
     "Tests/TestClassDefaults.cpp"
     #    "Tests/TestNamespaces.cpp"
 
