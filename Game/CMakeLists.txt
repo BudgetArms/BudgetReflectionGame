@@ -35,6 +35,7 @@ add_executable(${PROJECT_NAME} ${TARGET_PARAM}
     #    "Tests/TestNamespaces.cpp"
 
     "Tests/Widget.hpp"
+    "Tests/ClassInheritance.hpp"
 
 
     "Base/TestFunctions.hpp"
