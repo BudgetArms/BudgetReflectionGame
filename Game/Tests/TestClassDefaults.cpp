@@ -103,6 +103,7 @@ constexpr void ClassDefaultsInheritanceExample()
         baseConstexprDefaults.PublicBaseFloat == 1.f
         && baseConstexprDefaults.PrivateBaseFloat == 2.f
         && baseConstexprDefaults.ProtectedBaseFloat == 3.f
+
       , "base ConstexprDefault doesn't match class"
     );
     std::println("base ConstexprDefault is correct");
@@ -114,9 +115,11 @@ constexpr void ClassDefaultsInheritanceExample()
         derivedConstexprDefaults.PublicBaseFloat == 1.f
         && derivedConstexprDefaults.PrivateBaseFloat == 2.f
         && derivedConstexprDefaults.ProtectedBaseFloat == 3.f
+
         && derivedConstexprDefaults.PublicDerivedFloat == -1.f
         && derivedConstexprDefaults.PrivateDerivedFloat == -2.f
         && derivedConstexprDefaults.ProtectedDerivedFloat == -3.f
+
       , "derived ConstexprDefault doesn't match class"
     );
     std::println("derived ConstexprDefault is correct");
@@ -128,6 +131,7 @@ constexpr void ClassDefaultsInheritanceExample()
         derivedNoBaseConstexprDefaults.PublicDerivedFloat == -1.f
         && derivedNoBaseConstexprDefaults.PrivateDerivedFloat == -2.f
         && derivedNoBaseConstexprDefaults.ProtectedDerivedFloat == -3.f
+
       , "derivedNoBase ConstexprDefault doesn't match class"
     );
     std::println("derivedNoBase ConstexprDefault is correct");
@@ -141,9 +145,11 @@ constexpr void ClassDefaultsDoubleInheritanceExample()
         doubleDerivedConstexprDefaults.PublicBaseFloat == 1.f
         && doubleDerivedConstexprDefaults.PrivateBaseFloat == 2.f
         && doubleDerivedConstexprDefaults.ProtectedBaseFloat == 3.f
+
         && doubleDerivedConstexprDefaults.PublicDerivedFloat == -1.f
         && doubleDerivedConstexprDefaults.PrivateDerivedFloat == -2.f
         && doubleDerivedConstexprDefaults.ProtectedDerivedFloat == -3.f
+
         && doubleDerivedConstexprDefaults.PublicDoubleDerivedFloat == 4.f
         && doubleDerivedConstexprDefaults.PrivateDoubleDerivedFloat == 5.f
         && doubleDerivedConstexprDefaults.ProtectedDoubleDerivedFloat == 6.f
@@ -159,6 +165,7 @@ constexpr void ClassDefaultsDoubleInheritanceExample()
         doubleDerivedNoBaseConstexprDefaults.PublicDoubleDerivedFloat == 4.f
         && doubleDerivedNoBaseConstexprDefaults.PrivateDoubleDerivedFloat == 5.f
         && doubleDerivedNoBaseConstexprDefaults.ProtectedDoubleDerivedFloat == 6.f
+
       , "DoubleDerivedNoBase ConstexprDefault doesn't match class"
     );
     std::println("DoubleDerivedNoBase ConstexprDefault is correct");
