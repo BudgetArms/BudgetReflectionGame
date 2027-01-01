@@ -1,4 +1,3 @@
-#include <meta>
 #include <print>
 
 #include "Reflection/Clamp.hpp"
@@ -7,7 +6,7 @@
 class TestClamp
 {
 public:
-    // [[=bae::Reflection::Clamp(3.f, 5.f)]] int intVariable{};
+    [[=bae::Reflection::Clamp(3.f, 5.f)]] int intVariable{};
     [[=bae::Reflection::Clamp(3.f, 5.f)]] float floatVariable{};
 };
 
@@ -21,6 +20,8 @@ int main(int, char*[])
 
 constexpr void ParseClampExample()
 {
-    // bae::Reflection::ParseClamp<^^TestClampClass::intVariable>();
+    // bae::Reflection::ParseClamp<^^TestClamp::intVariable>();
     bae::Reflection::ParseClamp<^^TestClamp::floatVariable>();
+
+    std::println("Successfully Parse Clamp Members");
 }
