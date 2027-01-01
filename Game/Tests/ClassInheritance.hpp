@@ -31,12 +31,12 @@ namespace Tests
     class DoubleDerived : public Derived
     {
     public:
-        float PublicDerivedFloat{ -1.f };
+        float PublicDoubleDerivedFloat{ 4.f };
 
     private:
-        float PrivateDerivedFloat{ -2.f };
+        float PrivateDoubleDerivedFloat{ 5.f };
 
     protected:
-        float ProtectedDerivedFloat{ -3.f };
+        float ProtectedDoubleDerivedFloat{ 6.f };
     };
 }
