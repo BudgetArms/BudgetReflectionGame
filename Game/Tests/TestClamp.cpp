@@ -20,7 +20,7 @@ int main(int, char*[])
 
 constexpr void ParseClampExample()
 {
-    // bae::Reflection::ParseClamp<^^TestClamp::intVariable>();
+    bae::Reflection::ParseClamp<^^TestClamp::intVariable>();
     bae::Reflection::ParseClamp<^^TestClamp::floatVariable>();
 
     std::println("Successfully Parse Clamp Members");
