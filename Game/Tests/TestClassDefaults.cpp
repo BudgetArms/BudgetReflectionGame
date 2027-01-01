@@ -16,11 +16,13 @@
 
 constexpr void ClassDefaultsWidgetExample();
 constexpr void ClassDefaultsInheritanceExample();
+constexpr void ClassDefaultsDoubleInheritanceExample();
 
 int main(int, char*[])
 {
     ClassDefaultsWidgetExample();
     ClassDefaultsInheritanceExample();
+    ClassDefaultsDoubleInheritanceExample();
     return 0;
 }
 
@@ -129,4 +131,28 @@ constexpr void ClassDefaultsInheritanceExample()
       , "derivedNoBase ConstexprDefault doesn't match class"
     );
     std::println("derivedNoBase ConstexprDefault is correct");
+}
+
+constexpr void ClassDefaultsDoubleInheritanceExample()
+{
+    static constexpr bae::Reflection::ClassDefaults<Tests::DoubleDerived> doubleDerivedConstexprDefaults;
+
+    static_assert(
+        doubleDerivedConstexprDefaults.PublicBaseFloat == 1.f
+        && doubleDerivedConstexprDefaults.PrivateBaseFloat == 2.f
+        && doubleDerivedConstexprDefaults.ProtectedBaseFloat == 3.f
+      , "DoubleDerived ConstexprDefault doesn't match class"
+    );
+    std::println("DoubleDerived ConstexprDefault is correct");
+
+
+    static constexpr bae::Reflection::ClassDefaults<Tests::DoubleDerived, false> doubleDerivedNoBaseConstexprDefaults;
+
+    static_assert(
+        doubleDerivedNoBaseConstexprDefaults.PublicDerivedFloat == -1.f
+        && doubleDerivedNoBaseConstexprDefaults.PrivateDerivedFloat == -2.f
+        && doubleDerivedNoBaseConstexprDefaults.ProtectedDerivedFloat == -3.f
+      , "DoubleDerivedNoBase ConstexprDefault doesn't match class"
+    );
+    std::println("DoubleDerivedNoBase ConstexprDefault is correct");
 }
