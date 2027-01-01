@@ -7,6 +7,6 @@ namespace Game {}
 
 int main(int, char*[])
 {
-    Test::PrintParsedNamespace<^^Game>();
+    Test::PrintParsedNamespace<^^Game, true>();
     return 0;
 }
