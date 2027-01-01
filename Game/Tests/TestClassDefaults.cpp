@@ -116,9 +116,9 @@ constexpr void ClassDefaultsInheritanceExample()
         && derivedConstexprDefaults.PrivateBaseFloat == 2.f
         && derivedConstexprDefaults.ProtectedBaseFloat == 3.f
 
-        && derivedConstexprDefaults.PublicDerivedFloat == -1.f
-        && derivedConstexprDefaults.PrivateDerivedFloat == -2.f
-        && derivedConstexprDefaults.ProtectedDerivedFloat == -3.f
+        && derivedConstexprDefaults.PublicDerivedFloat == 4.f
+        && derivedConstexprDefaults.PrivateDerivedFloat == 5.f
+        && derivedConstexprDefaults.ProtectedDerivedFloat == 6.f
 
       , "derived ConstexprDefault doesn't match class"
     );
@@ -128,9 +128,9 @@ constexpr void ClassDefaultsInheritanceExample()
     static constexpr bae::Reflection::ClassDefaults<Tests::Derived, false> derivedNoBaseConstexprDefaults;
 
     static_assert(
-        derivedNoBaseConstexprDefaults.PublicDerivedFloat == -1.f
-        && derivedNoBaseConstexprDefaults.PrivateDerivedFloat == -2.f
-        && derivedNoBaseConstexprDefaults.ProtectedDerivedFloat == -3.f
+        derivedNoBaseConstexprDefaults.PublicDerivedFloat == 4.f
+        && derivedNoBaseConstexprDefaults.PrivateDerivedFloat == 5.f
+        && derivedNoBaseConstexprDefaults.ProtectedDerivedFloat == 6.f
 
       , "derivedNoBase ConstexprDefault doesn't match class"
     );
@@ -146,13 +146,13 @@ constexpr void ClassDefaultsDoubleInheritanceExample()
         && doubleDerivedConstexprDefaults.PrivateBaseFloat == 2.f
         && doubleDerivedConstexprDefaults.ProtectedBaseFloat == 3.f
 
-        && doubleDerivedConstexprDefaults.PublicDerivedFloat == -1.f
-        && doubleDerivedConstexprDefaults.PrivateDerivedFloat == -2.f
-        && doubleDerivedConstexprDefaults.ProtectedDerivedFloat == -3.f
+        && doubleDerivedConstexprDefaults.PublicDerivedFloat == 4.f
+        && doubleDerivedConstexprDefaults.PrivateDerivedFloat == 5.f
+        && doubleDerivedConstexprDefaults.ProtectedDerivedFloat == 6.f
 
-        && doubleDerivedConstexprDefaults.PublicDoubleDerivedFloat == 4.f
-        && doubleDerivedConstexprDefaults.PrivateDoubleDerivedFloat == 5.f
-        && doubleDerivedConstexprDefaults.ProtectedDoubleDerivedFloat == 6.f
+        && doubleDerivedConstexprDefaults.PublicDoubleDerivedFloat == 7.f
+        && doubleDerivedConstexprDefaults.PrivateDoubleDerivedFloat == 8.f
+        && doubleDerivedConstexprDefaults.ProtectedDoubleDerivedFloat == 9.f
 
       , "DoubleDerived ConstexprDefault doesn't match class"
     );
@@ -162,9 +162,9 @@ constexpr void ClassDefaultsDoubleInheritanceExample()
     static constexpr bae::Reflection::ClassDefaults<Tests::DoubleDerived, false> doubleDerivedNoBaseConstexprDefaults;
 
     static_assert(
-        doubleDerivedNoBaseConstexprDefaults.PublicDoubleDerivedFloat == 4.f
-        && doubleDerivedNoBaseConstexprDefaults.PrivateDoubleDerivedFloat == 5.f
-        && doubleDerivedNoBaseConstexprDefaults.ProtectedDoubleDerivedFloat == 6.f
+        doubleDerivedNoBaseConstexprDefaults.PublicDoubleDerivedFloat == 7.f
+        && doubleDerivedNoBaseConstexprDefaults.PrivateDoubleDerivedFloat == 8.f
+        && doubleDerivedNoBaseConstexprDefaults.ProtectedDoubleDerivedFloat == 9.f
 
       , "DoubleDerivedNoBase ConstexprDefault doesn't match class"
     );

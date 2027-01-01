@@ -18,25 +18,25 @@ namespace Tests
     class Derived : public Base
     {
     public:
-        float PublicDerivedFloat{ -1.f };
+        float PublicDerivedFloat{ 4.f };
 
     private:
-        float PrivateDerivedFloat{ -2.f };
+        float PrivateDerivedFloat{ 5.f };
 
     protected:
-        float ProtectedDerivedFloat{ -3.f };
+        float ProtectedDerivedFloat{ 6.f };
     };
 
 
     class DoubleDerived : public Derived
     {
     public:
-        float PublicDoubleDerivedFloat{ 4.f };
+        float PublicDoubleDerivedFloat{ 7.f };
 
     private:
-        float PrivateDoubleDerivedFloat{ 5.f };
+        float PrivateDoubleDerivedFloat{ 8.f };
 
     protected:
-        float ProtectedDoubleDerivedFloat{ 6.f };
+        float ProtectedDoubleDerivedFloat{ 9.f };
     };
 }
