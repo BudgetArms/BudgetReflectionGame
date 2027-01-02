@@ -5,8 +5,10 @@
 
 #include "Reflection/Access.hpp"
 #include "Reflection/Category.hpp"
+#include "Reflection/Clamp.hpp"
 #include "Reflection/Namespaces.hpp"
 #include "Reflection/ToString.hpp"
+#include "Reflection/TypeInfo.hpp"
 
 
 namespace Tests
@@ -14,6 +16,10 @@ namespace Tests
     template<std::meta::info Namespace, bool bRecursiveNamespaceSearch>
         requires bae::Reflection::TemplateArgumentMustBeNamespace<Namespace>
     constexpr void PrintParsedNamespace();
+
+    template<std::meta::info MemberVariable>
+        requires bae::Reflection::IsDataMember<MemberVariable>
+    constexpr void PrintParsedClamp();
 }
 
 
@@ -47,4 +53,26 @@ constexpr void Tests::PrintParsedNamespace()
         }
     }
     std::println();
+}
+
+
+template<std::meta::info MemberVariable>
+    requires bae::Reflection::IsDataMember<MemberVariable>
+constexpr void Tests::PrintParsedClamp()
+{
+    using reflectedType = bae::Reflection::ReflectedType<MemberVariable>;
+
+    std::optional<bae::Reflection::Clamp<reflectedType>> clampOpt
+            = bae::Reflection::ParseClamp<MemberVariable>();
+
+    if(!clampOpt.has_value())
+    {
+        return;
+    }
+
+    bae::Reflection::Clamp<reflectedType> clampResult = clampOpt.value();
+
+    reflectedType min = clampResult.Min;
+    reflectedType max = clampResult.Max;
+    std::println("{:<20} Clamp Range: [{}, {}]", std::meta::identifier_of(MemberVariable), min, max);
 }
