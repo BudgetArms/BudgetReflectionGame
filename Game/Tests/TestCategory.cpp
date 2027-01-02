@@ -11,7 +11,7 @@ public:
     int publicNoAnnotation{ 5 };
     [[=bae::Reflection::Category{ "WorkingCategory" }]] float publicCategory{ 5 };
     [[=1]] [[=12]] std::string_view publicNoCategory{ "Reflection World!" };
-    
+
     // Throws if two Categories when ParseCategory is called on it
     [[=bae::Reflection::Category("Hello")]] [[=bae::Reflection::Category("World")]]
     std::string_view publicDoubleCategory{ "Reflection World Double!" };
@@ -57,10 +57,10 @@ constexpr void CategoryParsingExample()
     PrintCategoryData<^^TestingClass::publicNoCategory>();
     PrintCategoryData<^^TestingClass::publicNoCategory>();
     // PrintCategoryData<^^TestingClass::publicDoubleCategory>(); // commented bc 2 category, but only fails when parsing
-    // PrintCategoryData<^^TestingClass::publicEmptyCategory>();  // variable commented bc category invalid
-    // PrintCategoryData<^^TestingClass::publicSpecialSymbolsInvalid>();
+    // PrintCategoryData<^^TestingClass::publicEmptyCategory>(); // commented bc category invalid
+    // PrintCategoryData<^^TestingClass::publicSpecialSymbolsInvalid>(); // commented bc category invalid
     PrintCategoryData<^^TestingClass::publicSpecialSymbols>();
-    // PrintCategoryData<^^TestingClass::publicOnlySpecialSymbols>(); // variable commented bc category invalid
-    // PrintCategoryData<^^TestingClass::publicEmptySubCategory>();
-    // PrintCategoryData<^^TestingClass::publicEmojiCategory>();
+    // PrintCategoryData<^^TestingClass::publicOnlySpecialSymbols>(); // commented bc category invalid
+    // PrintCategoryData<^^TestingClass::publicEmptySubCategory>();   // commented bc category invalid
+    // PrintCategoryData<^^TestingClass::publicEmojiCategory>();      // commented bc category invalid
 }
