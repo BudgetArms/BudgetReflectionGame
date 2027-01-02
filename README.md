@@ -13,19 +13,21 @@ C++ 26 or higher is required.
 - Categories and subcategories, `[[=bae::Reflection::Category("Foo|Bar") int fizzBar{};`
 - Visibility/Access specifiers, `[[=bae::Reflection::Access::Editable]] float fooBar{};`
 - Namespace parsing `bae::Reflection::ParseNamespace<^^Game, bRecursiveNamespaceSearch>();`
-- Custom Errors for:
-  - Parsing Namespace when the input is not a namespace
-  - Variable `Category` has special symbols, besides the allowed `-`, `_` and `|` symbols
-  - Variable has more than one `Category` specifier (detected when parsing)
-  - Variable has more than one `Access` specifier (detected when parsing)
-
-To be implemented:
-
 - ImGui Outliner
 - Clamp Min/Max for specific types
+- Custom Errors for:
+  - Parsing Namespace when the input is not a namespace
+  - Variable has more than one `Category`, `Access`, `Clamp` specifier (detected when parsing)
+  - Variable `Category` has special symbols, besides the allowed `-`, `_` and `|` symbols
+  - Clamp Min is bigger than Max
+  - Clamp Type cannot be compared
+  - Clamp Type is not the same as Variable Type
+    
+To be implemented:
+
 - Attach Getters/Settters Functions to Variable (called in outliner)
 - Custom Errors when an annotation is incorrectly applied for:
-    - Clamp and Getter/Setter annotation specifiers
+    - Getter/Setter annotation specifiers
 
 # MinGW GCC Download (Windows)
 
