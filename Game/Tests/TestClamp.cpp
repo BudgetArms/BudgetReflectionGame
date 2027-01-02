@@ -1,5 +1,6 @@
 #include <print>
 
+#include "Base/TestFunctions.hpp"
 #include "Reflection/Clamp.hpp"
 
 
@@ -12,6 +13,7 @@ public:
     [[=bae::Reflection::Clamp(-3.0, 3.0)]] double doubleVariable{};
     [[=bae::Reflection::Clamp(-4.f, 4.f)]] [[=bae::Reflection::Clamp(-4.5f, 4.5f)]] float doubleClampFloatVariable{};
     [[=bae::Reflection::Clamp(-5, 5)]] double incorrectClampTypeDoubleVariable{};
+    // [[=bae::Reflection::Clamp(6, -6)]] int minBiggerClampTypeIntVariable{}; // commented bc clamp is invalid
 };
 
 constexpr void ParseClampExample();
@@ -24,15 +26,14 @@ int main(int, char*[])
 
 constexpr void ParseClampExample()
 {
-    // Runs
-    bae::Reflection::ParseClamp<^^TestClamp::noClampintVariable>();
-    bae::Reflection::ParseClamp<^^TestClamp::intVariable>();
-    bae::Reflection::ParseClamp<^^TestClamp::floatVariable>();
-    bae::Reflection::ParseClamp<^^TestClamp::doubleVariable>();
+    Tests::PrintParsedClamp<^^TestClamp::noClampintVariable>();
+    Tests::PrintParsedClamp<^^TestClamp::intVariable>();
+    Tests::PrintParsedClamp<^^TestClamp::floatVariable>();
+    Tests::PrintParsedClamp<^^TestClamp::doubleVariable>();
 
-    // Doesn't run, by design, because they are incorrect
-    // bae::Reflection::ParseClamp<^^TestClamp::doubleClampFloatVariable>();
-    // bae::Reflection::ParseClamp<^^TestClamp::incorrectClampTypeDoubleVariable>();
+    // Tests::PrintParsedClamp<^^TestClamp::doubleClampFloatVariable>();         // commented bc Clamp invalid
+    // Tests::PrintParsedClamp<^^TestClamp::incorrectClampTypeDoubleVariable>(); // commented bc Clamp invalid
+    // Tests::PrintParsedClamp<^^TestClamp::minBiggerClampTypeIntVariable>();    // commented bc Clamp invalid
 
     std::println("Successfully Parsed Clamp Members");
 }
