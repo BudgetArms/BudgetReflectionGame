@@ -32,7 +32,7 @@ int main(int, char*[])
 
 
 template<std::meta::info VariableInfo>
-constexpr auto PrintAccessData()
+constexpr void PrintAccessData()
 {
     constexpr bae::Reflection::Access access = bae::Reflection::ParseAccess<VariableInfo>();
     std::println("{} Access: {}", std::meta::identifier_of(VariableInfo), bae::Reflection::EnumToString(access));
