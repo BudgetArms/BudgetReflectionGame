@@ -9,7 +9,7 @@
 #include "Reflection/ToString.hpp"
 
 
-namespace Test
+namespace Tests
 {
     template<std::meta::info Namespace, bool bRecursiveNamespaceSearch>
         requires bae::Reflection::TemplateArgumentMustBeNamespace<Namespace>
@@ -19,7 +19,7 @@ namespace Test
 
 template<std::meta::info Namespace, bool bRecursiveNamespaceSearch>
     requires bae::Reflection::TemplateArgumentMustBeNamespace<Namespace>
-constexpr void Test::PrintParsedNamespace()
+constexpr void Tests::PrintParsedNamespace()
 {
     std::println();
     static constexpr auto namespaceData = bae::Reflection::ParseNamespace<Namespace, bRecursiveNamespaceSearch>();

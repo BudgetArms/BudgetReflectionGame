@@ -152,7 +152,7 @@ void Start()
         ImGui::Text(text.c_str(), text.size());
     });
 
-    Test::PrintParsedNamespace<^^Game, true>();
+    Tests::PrintParsedNamespace<^^Game, true>();
 
 
     // static std::optional<std::size_t> selected;
