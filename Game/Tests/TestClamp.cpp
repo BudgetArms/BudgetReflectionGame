@@ -7,7 +7,7 @@
 class TestClamp
 {
 public:
-    int noClampintVariable{};
+    int noClampIntVariable{};
     [[=bae::Reflection::Clamp(-1, 1)]] int intVariable{};
     [[=bae::Reflection::Clamp(-2.f, 2.f)]] float floatVariable{};
     [[=bae::Reflection::Clamp(-3.0, 3.0)]] double doubleVariable{};
@@ -26,7 +26,7 @@ int main(int, char*[])
 
 constexpr void ParseClampExample()
 {
-    Tests::PrintParsedClamp<^^TestClamp::noClampintVariable>();
+    Tests::PrintParsedClamp<^^TestClamp::noClampIntVariable>();
     Tests::PrintParsedClamp<^^TestClamp::intVariable>();
     Tests::PrintParsedClamp<^^TestClamp::floatVariable>();
     Tests::PrintParsedClamp<^^TestClamp::doubleVariable>();
